@@ -62,6 +62,8 @@ npm run preview
 
 Web の npm 実行時依存は React / React DOM です。Pendo SDK は CDN から読み込みます。図は手組みの SVG。Vitest と jsdom により集計、サイズ境界、チャンク境界、DOM の文字・属性への本文漏出、選択欄のクリアを検証します。Vitest の PNG 試験は画像・canvas API を模擬します。
 
+本番 build では Vite の plugin `scripts/third-party-notices.mjs` が、実際に束ねた第三者のパッケージとその許諾の原文を `dist/THIRD_PARTY_NOTICES.txt` に毎回書き出します。公開先では `https://<GitHub の利用者名>.github.io/session-shape/THIRD_PARTY_NOTICES.txt` で読めます。plugin の試験は `npm run test:notices` です。
+
 初回は `npx playwright install --with-deps chromium` で試験用の Chromium を入れます。
 `npm run test:e2e` は本番 build と `vite preview` を自動起動し、CSP が有効な headless Chromium で通信・集計・本文とファイル名の非表示・実際の PNG ダウンロードを検証します。
 結果は `playwright-report/` に保存され、GitHub Actions でも push ごとに独立した workflow で実行します。

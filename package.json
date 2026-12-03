@@ -6,6 +6,7 @@
   "scripts": {
     "dev": "vite",
     "test": "vitest run",
+    "test:notices": "node --test scripts/third-party-notices.selftest.mjs scripts/third-party-notices.rebuild.selftest.mjs",
     "build": "tsc --noEmit && vite build",
     "preview": "vite preview",
     "test:e2e": "tsc --project tsconfig.e2e.json && playwright test",
