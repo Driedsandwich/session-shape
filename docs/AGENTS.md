@@ -32,16 +32,12 @@ CLI は相対パス・絶対パスのいずれも受け取ります。`--pretty`
 
 ### GitHub からの npx
 
-2026-11-06 に次のコマンドを実行したところ、終了コード 1、`could not determine executable to run` でした。
-公開 main の基点 `2d3043d` の package.json には bin がありません。この変更はローカルの to-a にあり、push していません。
+clone せずに使えます。2026-12-23 に macOS で次の形を実行し、終了コード 0 で JSON が返りました。
 
 ```sh
-npx --yes github:Driedsandwich/session-shape analyze src/samples/demo-2.jsonl
+npx --yes github:Driedsandwich/session-shape analyze <ファイル.jsonl>
 ```
 
-現時点では上記の `npm ci` と `node lib/agents/cli.js ...` を使ってください。
-新しく clone する場合は、repo ルートで提供された `to-a.patch` を `git am < to-a.patch` で適用してから `npm ci` を実行します。
-この変更には bin と prepare を含めていますが、変更後の公開 GitHub 経由の起動は公開前のため未確認です。
 依存の取得・インストールには通信が必要です。準備後の CLI と MCP サーバーの解析処理にはネットワーク接続がありません。
 
 ## MCP（stdio）
